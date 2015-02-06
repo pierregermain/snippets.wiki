@@ -1,1 +1,0 @@
-https://github.com/pierregermain/snippets/wiki/backbone
