@@ -20,7 +20,7 @@ $ node -v
 # Instalación de Backbone
 
 ## Index.html : Se meten las dependencias
-
+```
   <!-- Order Matters ! -->
 
   <!-- Dependencias  -->
@@ -43,7 +43,7 @@ $ node -v
 
   <!-- App que necesita todo lo anterior ! -->
   <script src="js/flowerApp.js"></script>
-
+```
 ## Mas ficheritos:
 
  - /css : Allí van los estilos
@@ -60,7 +60,7 @@ $ node -v
  - Namespace an app: para que no se repita el nombre 
 
   *singleFlowerModel.js*
-
+```
     var app = app || {};
     app.singleFlower = Backbone.Model.extend (
       {
@@ -68,9 +68,9 @@ $ node -v
         initialize: function() {...}
       }
     );
-
+```
   *js/flowerApp.js*
-
+```
      var redRoses = new app.singleFlower({...});
      var bluRoses = new app.singleFlower({...});
      var greRoses = new app.singleFlower({...});
@@ -78,7 +78,7 @@ $ node -v
      console.log(redRoses.toJSON());
      console.log(bluRoses.toJSON());
      console.log(greRoses.toJSON());
-
+```
  - Ahora al ir al index.html nos devuelve el JSON
 
 #### Watching for changes
@@ -92,21 +92,22 @@ $ node -v
  *this.on('change:price')* para saber enseguida que cambió algo concreto en el modelo.
 
 ### Creación de Objetos de Objetos
-
+```
 var flowerGroup = new app.FlowersCollection(
   [redRoses, rainBow ]
-
+```
 ###### Añadir Objetos
-
+```
 flowerGroup.add(greenFlow);
-
+```
 ###### Quitar Objetos
-
+```
 flowerGroup.remove(redRoses);
-
+```
 ### EJEMPLO
 
 #### flowerApp.js (MUY IMPORTANTE USAR el valor Link ya que no tenemos nada por defecto)
+```
 var fantalizingTulips = new app.singleFlower({
  name: "Tantalizing Tulips",
  price: 122,
@@ -128,10 +129,10 @@ var euroFlower = new app.FlowersCollection(
 fleurDeLis.set({originCountry:"Holland"});
 
 console.log(euroFlower.toJSON());
-
+```
 
 #### singleFlowerModel
-
+```
 
 // Namespace our app
 var app = app || {};
@@ -160,10 +161,10 @@ app.singleFlower = Backbone.Model.extend ({
 
 });
 
-
+```
 #### allFlowers.js
 
-
+```
 // Namespace our flower App
  var app = app || {};
 
@@ -172,7 +173,7 @@ app.FlowersCollection = Backbone.Collection.extend({
   model: app.singleFlower
 
 });
-
+```
 
 ## Views
 
@@ -181,7 +182,7 @@ app.FlowersCollection = Backbone.Collection.extend({
 - render() para hacer el HTML
 
 #### singleFlowerView.js
-
+```
 // Namespace our flowerApp
 var app = app || {};
 
@@ -189,9 +190,9 @@ var app = app || {};
 app.singleFlowerView = Backbone.View.extend({
 
 });
-
+```
 #### index.html
-
+```
  <script id="flowerElement" type="text/template">
     <a href="#<%= link %>">
          <img src="<%= img %>" 
@@ -210,18 +211,18 @@ app.singleFlowerView = Backbone.View.extend({
       </li>
     </ul>
   </script>
-
+```
 #### Valores por defecto
 
 *IMPORANTE: USAR VALORES POR DEFECTO*
 
 Ej)
-
+```
  singleFlowerModel.js
    defaults: {
       link: "404"
    }
-
+```
 Si no se usa puede dar este error:
  Uncaught ReferenceError: link is not defined
 
